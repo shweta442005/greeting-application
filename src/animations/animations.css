@@ -1,0 +1,149 @@
+.animation-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.animation-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Party Popper */
+.party-popper-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.party-stream {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: partyBurst 2.2s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes partyBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--end-x, 0)),
+        calc(-50% + var(--end-y, 0))
+      )
+      scale(0.5);
+  }
+}
+
+.party-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color);
+  left: 0;
+  top: 0;
+  animation: dotFly var(--animation-duration, 2s) ease-out forwards;
+  animation-delay: var(--animation-delay, 0s);
+  box-shadow: 0 0 10px var(--color);
+}
+
+@keyframes dotFly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+        calc(var(--end-x, 0) * (0.8 + var(--i) * 0.05)),
+        calc(var(--end-y, 0) * (0.8 + var(--i) * 0.05))
+      )
+      scale(0.4);
+    opacity: 0;
+  }
+}
+
+.party-dot {
+  --end-x: inherit;
+  --end-y: inherit;
+}
+
+.party-stream .party-dot {
+  --end-x: var(--parent-end-x);
+  --end-y: var(--parent-end-y);
+}
+
+/* Fix: pass end position to dots via parent */
+.party-stream {
+  --parent-end-x: var(--end-x);
+  --parent-end-y: var(--end-y);
+}
+
+.party-dot {
+  --dot-end-x: var(--parent-end-x, 200px);
+  --dot-end-y: var(--parent-end-y, 0px);
+}
+
+@keyframes dotFly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+        calc(var(--dot-end-x) * (0.7 + var(--i) * 0.04)),
+        calc(var(--dot-end-y) * (0.7 + var(--i) * 0.04))
+      )
+      scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Glowing Burst */
+.glowing-burst-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glow-ring {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--ring-color);
+  transform: translate(-50%, -50%);
+  animation: glowExpand 2.3s ease-out forwards;
+  animation-delay: var(--ring-delay);
+  box-shadow:
+    0 0 30px var(--ring-color),
+    inset 0 0 20px var(--ring-color);
+}
+
+@keyframes glowExpand {
+  0% {
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    margin-top: -10px;
+    opacity: 1;
+  }
+  100% {
+    width: 600px;
+    height: 600px;
+    margin-left: -300px;
+    margin-top: -300px;
+    opacity: 0;
+  }
+}
